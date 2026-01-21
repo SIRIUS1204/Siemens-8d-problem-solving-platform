@@ -1,0 +1,116 @@
+{
+    "problems": [
+        {
+            "id": 1,
+            "title": "Payment Service Çöküyor",
+            "description": "[D2 Problem Description - 5W2H]\nWho (Kim): \nWhat (Ne): \nWhere (Nerede): \nWhen (Ne Zaman): \nWhy (Neden): \nHow (Nasıl): \nHow Many (Ne Kadar): ",
+            "team": "Backend Developer",
+            "status": "Open",
+            "created_at": "2026-01-21 13:42:43"
+        },
+        {
+            "id": 2,
+            "title": "Deneme 1",
+            "description": "{\"validation\":\"5w2h_v1\",\"who\":\"\",\"what\":\"\",\"where\":\"\",\"when\":\"\",\"why\":\"\",\"how\":\"\",\"howMany\":\"\"}",
+            "team": "Backend Developer, DevOps Engineer, Database Administrator (DBA)",
+            "status": "In Progress",
+            "created_at": "2026-01-21 13:58:20"
+        },
+        {
+            "id": 3,
+            "title": "Test 1",
+            "description": "{\"validation\":\"5w2h_v1\",\"who\":\"\",\"what\":\"\",\"where\":\"\",\"when\":\"\",\"why\":\"\",\"how\":\"\",\"howMany\":\"\"}",
+            "team": "Backend Developer",
+            "status": "Closed",
+            "created_at": "2026-01-21 14:29:00"
+        }
+    ],
+    "root_causes": [
+        {
+            "id": 1,
+            "problem_id": 2,
+            "parent_id": null,
+            "reason": "Test 1",
+            "action": null,
+            "is_root_cause": 0,
+            "created_at": "2026-01-21 14:10:56"
+        },
+        {
+            "id": 2,
+            "problem_id": 2,
+            "parent_id": 1,
+            "reason": "Test 2",
+            "action": null,
+            "is_root_cause": 0,
+            "created_at": "2026-01-21 14:11:39"
+        },
+        {
+            "id": 3,
+            "problem_id": 2,
+            "parent_id": null,
+            "reason": "Test A",
+            "action": null,
+            "is_root_cause": 0,
+            "created_at": "2026-01-21 14:11:48"
+        },
+        {
+            "id": 4,
+            "problem_id": 2,
+            "parent_id": 2,
+            "reason": "Test 3",
+            "action": "",
+            "is_root_cause": 1,
+            "created_at": "2026-01-21 14:12:03",
+            "responsible": "DevOps Engineer",
+            "target_date": "2026-01-07",
+            "verification": "",
+            "status": "In Progress",
+            "priority": "Medium",
+            "notes": ""
+        },
+        {
+            "id": 5,
+            "problem_id": 2,
+            "parent_id": 2,
+            "reason": "Test 3",
+            "action": null,
+            "is_root_cause": 0,
+            "created_at": "2026-01-21 14:12:08"
+        },
+        {
+            "id": 6,
+            "problem_id": 2,
+            "parent_id": 5,
+            "reason": "Test 4",
+            "action": null,
+            "is_root_cause": 0,
+            "created_at": "2026-01-21 14:12:26"
+        },
+        {
+            "id": 7,
+            "problem_id": 3,
+            "parent_id": null,
+            "reason": "Deneme 1",
+            "action": "Test 1",
+            "is_root_cause": 1,
+            "created_at": "2026-01-21 14:30:19",
+            "responsible": "Backend Developer",
+            "target_date": "2026-01-21",
+            "verification": "Test 1",
+            "status": "Closed",
+            "priority": "Medium",
+            "notes": "Test 1 "
+        },
+        {
+            "id": 8,
+            "problem_id": 3,
+            "parent_id": 7,
+            "reason": "Deneme 2",
+            "action": null,
+            "is_root_cause": 0,
+            "created_at": "2026-01-21 14:41:33"
+        }
+    ],
+    "next_problem_id": 4,
+    "next_root_cause_id": 9
+}

@@ -1,0 +1,322 @@
+@import '@siemens/ix/dist/siemens-ix/siemens-ix.css';
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-quartz.css';
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Ensure full height covers scroll */
+  font-family: 'Siemens Sans', sans-serif;
+  /* Banking Blue Background (Light Mode) */
+  background-color: var(--theme-banking-bg, #f0f4f8);
+  color: var(--theme-color-text-primary);
+  transition: background-color 0.3s ease;
+}
+
+/* Global Button Hover Effect */
+ix-button {
+  transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+ix-button:hover {
+  filter: brightness(1.1);
+  /* Slightly lighten on hover */
+}
+
+/* Modern Theme Toggle Transition & Styling */
+.theme-toggle-btn {
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  /* Override iX default */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+  width: 40px;
+  /* Ensure specific size for perfect circle */
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+  transform: rotate(180deg) scale(1.1);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #00cccc !important;
+  /* Siemens Cyan highlight */
+  box-shadow: 0 0 15px rgba(0, 204, 204, 0.5);
+  /* Glowing effect */
+}
+
+.theme-toggle-btn:active {
+  transform: rotate(180deg) scale(0.95);
+  box-shadow: 0 0 5px rgba(0, 204, 204, 0.5);
+}
+
+/* Ensure IxInput in modals is fully visible and styled */
+ix-modal-content ix-input {
+  display: block;
+  margin-bottom: 1rem;
+  --theme-input-border-color: #999;
+  /* Darker border for visibility */
+  --theme-input-border-color-hover: #009999;
+  --theme-input-border-color-focus: #009999;
+}
+
+/* Fallback for native inputs if used */
+ix-modal-content input,
+ix-modal-content textarea {
+  border: 1px solid #ccc !important;
+  background-color: white !important;
+  color: black !important;
+  padding: 0.5rem !important;
+  border-radius: 4px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Force white text AND background on primary FILLED buttons only */
+ix-button[variant="primary"]:not([ghost]):not([outline]) {
+  color: white !important;
+  --theme-color-component-button-primary-text: white;
+  background-color: #009999 !important;
+  /* Force Petrol Background */
+  border-color: #009999 !important;
+}
+
+/* Light Mode Defaults in :root */
+:root {
+  /* Common Brand Colors */
+  --theme-color-primary: #009999;
+  --theme-color-action-blue: #000028;
+
+  /* Light Mode Palette */
+  --theme-bg-app: #f3f5f7;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-header: #000028;
+  --theme-text-main: #2d3748;
+  --theme-text-secondary: #718096;
+  --theme-text-inverse: #ffffff;
+  --theme-border: #dae1e7;
+
+  /* Button - Light Mode */
+  --theme-btn-primary-bg: #009999;
+  --theme-btn-primary-text: #ffffff;
+  --theme-btn-secondary-text: #2d3748;
+  --theme-btn-secondary-border: #dae1e7;
+
+  /* Inputs - Light Mode */
+  --theme-input-bg: #ffffff;
+  --theme-input-text: #000000;
+  --theme-input-border: #999;
+
+  /* Root Cause Highlight - Light Mode */
+  --theme-root-cause-bg: #fff0f0;
+  --theme-root-cause-border: #ff4d4d;
+  --theme-root-cause-action-bg: #ffe6e6;
+
+  /* Siemens iX Tokens Mapping (Light) */
+  --theme-color-component-2: #ffffff;
+  --theme-color-soft-text: #718096;
+  --theme-color-std-text: #2d3748;
+}
+
+/* Dark Mode Overrides covering both custom and official classes */
+body.theme-dark,
+body.theme-siemens-ix-dark {
+  --theme-bg-app: #121212;
+  /* Very dark gray */
+  --theme-bg-surface: #1e1e1e;
+  /* Dark styling for cards/modals */
+  --theme-bg-header: #000014;
+  /* Slightly darker action blue */
+  --theme-text-main: #e2e8f0;
+  --theme-text-secondary: #a0aec0;
+  --theme-text-inverse: #121212;
+  --theme-border: #2d3748;
+
+  /* Force Siemens iX variables to match our synchronized palette */
+  --theme-color-component-2: #1e1e1e;
+  --theme-color-soft-text: #e2e8f0;
+  --theme-color-std-text: #ffffff;
+
+  /* Button - Dark Mode */
+  --theme-btn-secondary-text: #e2e8f0;
+  --theme-btn-secondary-border: #4a5568;
+
+  /* Inputs - Dark Mode */
+  --theme-input-bg: #2d3748;
+  --theme-input-text: #ffffff;
+  --theme-input-border: #4a5568;
+
+  /* Root Cause Highlight - Dark Mode */
+  --theme-root-cause-bg: #2d2d2d;
+  --theme-root-cause-border: #4a5568;
+  --theme-root-cause-action-bg: #1e1e1e;
+  /* Dark surface instead of red */
+}
+
+/* Global Transition for smooth switching */
+html,
+body,
+.header,
+ix-modal-content,
+.tree-node-content,
+ix-button,
+ix-input {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* Apply Variables */
+html,
+body {
+  background-color: var(--theme-bg-app);
+  color: var(--theme-text-main);
+}
+
+/* Header */
+.header {
+  background-color: var(--theme-bg-header) !important;
+  color: var(--theme-text-inverse) !important;
+  border-bottom: 1px solid var(--theme-border);
+}
+
+/* Modal Content */
+ix-modal-content {
+  background-color: var(--theme-bg-surface);
+  color: var(--theme-text-main);
+}
+
+/* Input Styling using Variables */
+ix-modal-content input,
+ix-modal-content textarea {
+  background-color: var(--theme-input-bg) !important;
+  color: var(--theme-input-text) !important;
+  border-color: var(--theme-input-border) !important;
+}
+
+/* Force light background for inputs inside modal even in Dark Mode if needed for contrast,
+   OR rely on variables. Let's ensure IxInput maps correctly */
+ix-modal-content ix-input {
+  --theme-input-color: var(--theme-input-text);
+  --theme-input-bg: var(--theme-input-bg);
+  --theme-input-border-color: var(--theme-input-border);
+}
+
+/* Button overrides */
+ix-button[variant="primary"]:not([ghost]):not([outline]) {
+  background-color: var(--theme-btn-primary-bg) !important;
+  color: var(--theme-btn-primary-text) !important;
+  border-color: var(--theme-btn-primary-bg) !important;
+}
+
+ix-button:not([variant="primary"]) {
+  color: var(--theme-text-main) !important;
+}
+
+/* Specific fix for Secondary/Ghost buttons in Dark Mode */
+body.theme-dark ix-button[variant="secondary"],
+body.theme-dark ix-button[ghost],
+body.theme-siemens-ix-dark ix-button[variant="secondary"],
+body.theme-siemens-ix-dark ix-button[ghost] {
+  color: var(--theme-btn-secondary-text) !important;
+  --theme-color-component-button-secondary-text: var(--theme-btn-secondary-text);
+}
+
+/* Fix Modal Visibility in Dark Mode */
+body.theme-dark ix-modal,
+body.theme-siemens-ix-dark ix-modal {
+  --theme-color-component-surface: #1e1e1e !important;
+  /* Ensure dark modal background */
+  z-index: 9999;
+}
+
+body.theme-dark ix-input,
+body.theme-siemens-ix-dark ix-input {
+  --theme-input-color: #ffffff;
+  --theme-input-bg: #2d3748;
+}
+
+/* Tree Diagram Styling */
+.tree-container {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background-color: var(--theme-bg-surface);
+  overflow-x: auto;
+}
+
+.tree-node {
+  position: relative;
+  padding-left: 2rem;
+  /* Space for connector */
+  margin-left: 1rem;
+  border-left: 1px solid var(--theme-border);
+  /* Vertical Line */
+}
+
+/* Horizontal Line Connector */
+.tree-node::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  /* Align with card center */
+  left: 0;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--theme-border);
+}
+
+.tree-node:last-child {
+  border-left: none;
+}
+
+/* Fix vertical line for the last child to stop at the connector */
+.tree-node:last-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 2rem;
+  /* Stop at the connector */
+  background-color: var(--theme-border);
+}
+
+
+.tree-node-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--theme-bg-surface);
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  min-width: 300px;
+  max-width: 600px;
+}
+
+.tree-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tree-node-actions {
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.tree-node-content:hover .tree-node-actions {
+  opacity: 1;
+}
